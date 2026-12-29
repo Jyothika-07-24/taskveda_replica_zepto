@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quanto: Online Grocery Delivery - Groceries in Minutes</title>
+  <meta name="description" content="Quanto delivers groceries, fresh produce, daily essentials and more in minutes. Shop by category and get lightning-fast delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Quanto home" onclick="event.preventDefault(); window.scrollTo({top:0,behavior:'smooth'})">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="qg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7B2FF7"/>
+                <stop offset="100%" stop-color="#FF2D87"/>
+              </linearGradient>
+            </defs>
+            <circle cx="19" cy="19" r="17" fill="url(#qg)"/>
+            <path d="M19 10c-4.97 0-9 4.03-9 9s4.03 9 9 9c1.58 0 3.06-.41 4.35-1.12L26 30l2.12-2.12-2.55-2.55A8.96 8.96 0 0 0 28 19c0-4.97-4.03-9-9-9zm0 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" fill="#fff"/>
+            <circle cx="24.5" cy="24.5" r="1.5" fill="#fff" opacity=".9"/>
+          </svg>
+        </span>
+        <span class="brand-name">quanto</span>
+      </a>
+
+      <button class="location-trigger" id="locationTrigger" aria-haspopup="dialog">
+        <span class="location-top">
+          <span class="location-eta">Delivery in <span class="eta-highlight">minutes*</span></span>
+        </span>
+        <span class="location-bottom">
+          <span id="locationLabel" class="location-label">Select Location</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="chev"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </button>
+
+      <div class="search-bar" role="search">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="searchInput" type="text" placeholder='Search for "apple juice"' aria-label="Search for products" />
+        <span class="search-kbd" id="searchKbd">⌘K</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-action" id="loginBtn" aria-label="Login">
+          <span class="action-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <span class="action-label">Login</span>
+        </button>
+        <button class="header-action cart-action" id="cartBtn" aria-label="Open cart">
+          <span class="action-icon cart-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-13z"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/><path d="M6 6L5 3H2"/></svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </span>
+          <span class="action-label">Cart</span>
+        </button>
+      </div>
+
+      <button class="mobile-search-toggle" id="mobileSearchToggle" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+    </div>
+
+    <!-- CATEGORY TABS -->
+    <div class="tabs-bar">
+      <div class="tabs-inner" id="tabsInner">
+        <button class="tab active" data-tab="all">
+          <span class="tab-icon">🛍️</span><span>All</span>
+        </button>
+        <button class="tab" data-tab="cafe">
+          <span class="tab-icon">☕</span><span>Cafe</span>
+        </button>
+        <button class="tab" data-tab="home">
+          <span class="tab-icon">🏠</span><span>Home</span>
+        </button>
+        <button class="tab" data-tab="toys">
+          <span class="tab-icon">🧸</span><span>Toys</span>
+        </button>
+        <button class="tab" data-tab="fresh">
+          <span class="tab-icon">🥦</span><span>Fresh</span>
+        </button>
+        <button class="tab" data-tab="electronics">
+          <span class="tab-icon">🎧</span><span>Electronics</span>
+        </button>
+        <button class="tab" data-tab="mobiles">
+          <span class="tab-icon">📱</span><span>Mobiles</span>
+        </button>
+        <button class="tab" data-tab="beauty">
+          <span class="tab-icon">💄</span><span>Beauty</span>
+        </button>
+        <button class="tab" data-tab="fashion">
+          <span class="tab-icon">👗</span><span>Fashion</span>
+        </button>
+        <button class="tab" data-tab="pharmacy">
+          <span class="tab-icon">💊</span><span>Pharmacy</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- HERO BANNER -->
+    <section class="hero-section container">
+      <div class="hero-banner" id="heroBanner">
+        <div class="hero-slide hero-slide-active" style="--hero-bg: linear-gradient(115deg, #4A0D78 0%, #7B1FA2 38%, #E83C8D 100%);">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">QUANTO SPECIALS</p>
+            <h1 class="hero-title">Groceries, snacks & more<br/><span class="hero-title-accent">delivered in minutes.</span></h1>
+            <p class="hero-sub">Your everyday essentials, delivered at lightning speed. Fresh picks, fair prices, zero wait.</p>
+            <div class="hero-cta-row">
+              <button class="btn-primary" id="shopNowBtn">Shop now</button>
+              <div class="hero-stat">
+                <span class="hero-stat-num">10k+</span>
+                <span class="hero-stat-label">products</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-num">⚡ 10 min</span>
+                <span class="hero-stat-label">delivery</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-visual-card">
+              <img src="https://cdn.zeptonow.com/production/cms/category/38047553-95f3-47c6-a1ff-4794e1227d3a.png?tr=f-webp,w-300,h-300,cm-extract,x-0,y-0" alt="Fresh fruits and vegetables" class="hero-float-img hero-float-1" />
+              <img src="https://cdn.zeptonow.com/production/cms/category/474e6e58-1894-4378-86f1-168cc7266d1a.png?tr=f-webp,w-240,h-240,cm-extract,x-0,y-0" alt="Dairy bread and eggs" class="hero-float-img hero-float-2" />
+              <img src="https://cdn.zeptonow.com/production/cms/category/3b0ce887-3b38-4450-b7da-9da0ad8b799d.png?tr=f-webp,w-220,h-220,cm-extract,x-0,y-0" alt="Packaged food" class="hero-float-img hero-float-3" />
+              <div class="hero-badge">
+                <span class="hero-badge-top">UP TO</span>
+                <span class="hero-badge-big">60% OFF</span>
+                <span class="hero-badge-sub">on daily essentials</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-dots" id="heroDots">
+          <button class="dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button class="dot" data-slide="1" aria-label="Slide 2"></button>
+          <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+
+      <!-- secondary promo strip -->
+      <div class="promo-strip">
+        <div class="promo-strip-card promo-strip-purple">
+          <div class="promo-strip-text">
+            <p class="promo-strip-kicker">PAAN CORNER</p>
+            <h3>Your paan shop,<br/>now online</h3>
+            <span class="promo-strip-link">Order now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="promo-strip-emoji">🌿</div>
+        </div>
+        <div class="promo-strip-card promo-strip-amber">
+          <div class="promo-strip-text">
+            <p class="promo-strip-kicker">COFFEE & CAFE</p>
+            <h3>Hot brews,<br/>ready in minutes</h3>
+            <span class="promo-strip-link">Explore cafe <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="promo-strip-emoji">☕</div>
+        </div>
+        <div class="promo-strip-card promo-strip-green">
+          <div class="promo-strip-text">
+            <p class="promo-strip-kicker">FRESH HARVEST</p>
+            <h3>Farm-fresh fruits<br/>& veggies</h3>
+            <span class="promo-strip-link">Shop fresh <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="promo-strip-emoji">🥬</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP BY CATEGORY -->
+    <section class="section container" id="categoriesSection">
+      <div class="section-head">
+        <h2 class="section-title">Shop by Category</h2>
+        <a class="see-all" href="#" data-scroll-to="categoriesSection">See All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <!-- categories injected by JS -->
+      </div>
+    </section>
+
+    <!-- PRODUCT SHELF: BESTSELLERS -->
+    <section class="section container shelf-section" data-shelf="bestsellers">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">⚡ POPULAR NEAR YOU</p>
+          <h2 class="section-title">Bestsellers</h2>
+        </div>
+        <a class="see-all" href="#" data-filter="all">See All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="shelf-wrap">
+        <button class="shelf-arrow shelf-arrow-left" aria-label="Scroll left" data-target="shelf-bestsellers"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="product-shelf" id="shelf-bestsellers"></div>
+        <button class="shelf-arrow shelf-arrow-right" aria-label="Scroll right" data-target="shelf-bestsellers"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- WIDE PROMO BANNER -->
+    <section class="container promo-banner-section">
+      <div class="wide-promo">
+        <div class="wide-promo-content">
+          <p class="wide-promo-eyebrow">QUANTO CAFE</p>
+          <h2 class="wide-promo-title">Cravings? <span>We got you.</span></h2>
+          <p class="wide-promo-sub">Coffee, snacks, quick bites & desserts — delivered hot and fresh in minutes.</p>
+          <button class="btn-primary btn-light" id="exploreCafeBtn">Explore Cafe</button>
+        </div>
+        <div class="wide-promo-visual">
+          <div class="wide-promo-circle">
+            <img src="https://cdn.zeptonow.com/production/cms/category/fb315660-cd31-4b5e-9a4d-59e8b4e9d1db.png?tr=f-webp,w-320,h-320,cm-extract,x-0,y-0" alt="Cafe items" class="wide-promo-img" />
+          </div>
+          <div class="floating-chip chip-1">☕ Hot Coffee</div>
+          <div class="floating-chip chip-2">🥪 Quick Bites</div>
+          <div class="floating-chip chip-3">🍰 Desserts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT SHELF: FRESH -->
+    <section class="section container shelf-section" data-shelf="fresh">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">🥬 FARM TO DOORSTEP</p>
+          <h2 class="section-title">Fresh fruits & vegetables</h2>
+        </div>
+        <a class="see-all" href="#" data-filter="fresh">See All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="shelf-wrap">
+        <button class="shelf-arrow shelf-arrow-left" aria-label="Scroll left" data-target="shelf-fresh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="product-shelf" id="shelf-fresh"></div>
+        <button class="shelf-arrow shelf-arrow-right" aria-label="Scroll right" data-target="shelf-fresh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- PRODUCT SHELF: DAIRY -->
+    <section class="section container shelf-section" data-shelf="dairy">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">🥛 DAILY ESSENTIALS</p>
+          <h2 class="section-title">Dairy, bread & eggs</h2>
+        </div>
+        <a class="see-all" href="#" data-filter="dairy">See All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="shelf-wrap">
+        <button class="shelf-arrow shelf-arrow-left" aria-label="Scroll left" data-target="shelf-dairy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="product-shelf" id="shelf-dairy"></div>
+        <button class="shelf-arrow shelf-arrow-right" aria-label="Scroll right" data-target="shelf-dairy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- PRODUCT SHELF: SNACKS -->
+    <section class="section container shelf-section" data-shelf="snacks">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">🍿 MUNCHIES</p>
+          <h2 class="section-title">Snacks & drinks</h2>
+        </div>
+        <a class="see-all" href="#" data-filter="snacks">See All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="shelf-wrap">
+        <button class="shelf-arrow shelf-arrow-left" aria-label="Scroll left" data-target="shelf-snacks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="product-shelf" id="shelf-snacks"></div>
+        <button class="shelf-arrow shelf-arrow-right" aria-label="Scroll right" data-target="shelf-snacks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section container how-section">
+      <div class="section-head section-head-center">
+        <p class="section-kicker">WHY QUANTO</p>
+        <h2 class="section-title">Grocery shopping, reimagined</h2>
+        <p class="section-sub">Built for speed, freshness, and everyday convenience.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-icon">⚡</div>
+          <h3>Lightning fast</h3>
+          <p>Get your order delivered in minutes, not hours. We mean it.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">🥗</div>
+          <h3>Fresh & quality picks</h3>
+          <p>Handpicked produce and trusted brands, delivered with care.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">💸</div>
+          <h3>Best prices</h3>
+          <p>Great deals, smart savings, and everyday low prices on essentials.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">📦</div>
+          <h3>Wide selection</h3>
+          <p>From groceries to gadgets — thousands of products at your fingertips.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP DOWNLOAD / CTA -->
+    <section class="container app-cta-section">
+      <div class="app-cta">
+        <div class="app-cta-copy">
+          <p class="wide-promo-eyebrow">GET THE QUANTO APP</p>
+          <h2>The fastest way to shop.</h2>
+          <p>Order groceries, track delivery in real time, and unlock app-only offers.</p>
+          <div class="store-badges">
+            <a class="store-badge" href="#" onclick="event.preventDefault(); showToast('App demo coming soon!');">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C3.31 15.8 3.95 8.79 8.86 8.53c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.34 4.86zM12.03 8.3c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+              <span><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+            <a class="store-badge" href="#" onclick="event.preventDefault(); showToast('App demo coming soon!');">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 2.69l12.1 12.06L3.72 21.3A1 1 0 0 1 3 20.35V3.65c0-.4.19-.75.5-.96zm1.3-.44l12.56 7.22-2.7 2.68L4.8 2.25zM17.8 9.7l2.64 1.52c.74.43.74 1.13 0 1.56l-2.64 1.52-3-2.3 3-2.3zM4.8 21.75l11.86-9.9 2.7 2.68-12.56 7.22z"/></svg>
+              <span><small>GET IT ON</small><strong>Google Play</strong></span>
+            </a>
+          </div>
+        </div>
+        <div class="app-cta-visual">
+          <div class="phone-mock">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-topbar"><span class="phone-logo">quanto</span><span class="phone-time">9:41</span></div>
+              <div class="phone-search">🔍 Search for "milk"</div>
+              <div class="phone-banner">Groceries in<br/><strong>minutes ⚡</strong></div>
+              <div class="phone-grid">
+                <div class="phone-cat">🥦<small>Fresh</small></div>
+                <div class="phone-cat">🥛<small>Dairy</small></div>
+                <div class="phone-cat">🍪<small>Snacks</small></div>
+                <div class="phone-cat">☕<small>Cafe</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="qg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7B2FF7"/><stop offset="100%" stop-color="#FF2D87"/></linearGradient></defs>
+              <circle cx="19" cy="19" r="17" fill="url(#qg2)"/>
+              <path d="M19 10c-4.97 0-9 4.03-9 9s4.03 9 9 9c1.58 0 3.06-.41 4.35-1.12L26 30l2.12-2.12-2.55-2.55A8.96 8.96 0 0 0 28 19c0-4.97-4.03-9-9-9zm0 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name footer-brand-name">quanto</span>
+        </div>
+        <p class="footer-tagline">Groceries & essentials, delivered in minutes.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram" onclick="event.preventDefault()">IG</a>
+          <a href="#" class="social-btn" aria-label="Twitter" onclick="event.preventDefault()">X</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn" onclick="event.preventDefault()">in</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="#">FAQs</a>
+          <a href="#">Contact us</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Popular categories</h4>
+          <a href="#" data-filter="fresh">Fruits & Vegetables</a>
+          <a href="#" data-filter="dairy">Dairy & Eggs</a>
+          <a href="#" data-filter="snacks">Snacks & Drinks</a>
+          <a href="#" data-filter="all">All products</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Quanto. A demo replica site built for learning purposes. Not affiliated with Zepto.</p>
+      <p class="footer-note">Made with <span class="heart">♥</span> for fast deliveries.</p>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <div>
+        <h3>Your Cart</h3>
+        <p class="cart-sub" id="cartSub">0 items</p>
+      </div>
+      <button class="icon-btn close-drawer" id="closeCart" aria-label="Close cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="cart-delivery-note">
+      <span class="delivery-note-icon">⚡</span>
+      <span>Delivery in <strong>10 minutes</strong></span>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- items -->
+    </div>
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-illu">🛒</div>
+      <h4>Your cart is empty</h4>
+      <p>Add items from the shelves and they'll show up here.</p>
+      <button class="btn-primary" id="startShoppingBtn">Start shopping</button>
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="bill-row"><span>Item total</span><span id="billItemTotal">₹0</span></div>
+      <div class="bill-row"><span>Delivery fee</span><span class="bill-free">FREE</span></div>
+      <div class="bill-row"><span>Handling fee</span><span id="billHandling">₹5</span></div>
+      <div class="bill-divider"></div>
+      <div class="bill-row bill-total"><span>To pay</span><span id="billTotal">₹0</span></div>
+      <button class="btn-primary btn-checkout" id="checkoutBtn">Proceed to checkout</button>
+      <p class="cart-safe-note">🔒 Secure checkout · Demo only</p>
+    </div>
+  </aside>
+
+  <!-- LOCATION MODAL -->
+  <div class="modal" id="locationModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Select your location</h3>
+        <button class="icon-btn" id="closeLocation" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <p class="modal-sub">Choose a city to see delivery time and available products.</p>
+      <div class="location-options">
+        <button class="location-option" data-location="Bengaluru, Indiranagar"><span class="loc-pin">📍</span><span><strong>Bengaluru</strong><small>Indiranagar</small></span></button>
+        <button class="location-option" data-location="Mumbai, Bandra West"><span class="loc-pin">📍</span><span><strong>Mumbai</strong><small>Bandra West</small></span></button>
+        <button class="location-option" data-location="Delhi, Connaught Place"><span class="loc-pin">📍</span><span><strong>Delhi</strong><small>Connaught Place</small></span></button>
+        <button class="location-option" data-location="Hyderabad, Hitech City"><span class="loc-pin">📍</span><span><strong>Hyderabad</strong><small>Hitech City</small></span></button>
+        <button class="location-option" data-location="Chennai, T. Nagar"><span class="loc-pin">📍</span><span><strong>Chennai</strong><small>T. Nagar</small></span></button>
+      </div>
+      <div class="location-detect">
+        <button class="detect-btn" id="detectLocationBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          Use my current location
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h3>Login to Quanto</h3>
+        <button class="icon-btn" id="closeLogin" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <p class="modal-sub">Enter your mobile number to continue. (Demo only — no OTP is sent.)</p>
+      <label class="input-label" for="phoneInput">Mobile number</label>
+      <div class="phone-input-wrap">
+        <span class="phone-prefix">+91</span>
+        <input id="phoneInput" type="tel" class="phone-input" placeholder="98765 43210" maxlength="10" />
+      </div>
+      <button class="btn-primary btn-full" id="continueLoginBtn">Continue</button>
+      <p class="login-note">By continuing, you agree to Quanto's Terms & Privacy Policy.</p>
+    </div>
+  </div>
+
+  <!-- SEARCH RESULTS OVERLAY (inline section) -->
+  <section class="section container search-results-section" id="searchResultsSection" style="display:none;">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">SEARCH RESULTS</p>
+        <h2 class="section-title" id="searchResultsTitle">Results</h2>
+      </div>
+      <button class="see-all" id="clearSearchBtn">Clear <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="product-grid" id="searchResultsGrid"></div>
+    <div class="no-results" id="noResults" style="display:none;">
+      <div class="no-results-illu">🔎</div>
+      <h3>No results found</h3>
+      <p>Try searching for something else like "milk", "banana", or "coffee".</p>
+    </div>
+  </section>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
